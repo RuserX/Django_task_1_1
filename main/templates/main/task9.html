@@ -1,0 +1,120 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Моя образовательная программа{% endblock %}
+
+{% block content %}
+
+<!-- Внутренняя навигация по странице (закладки) -->
+<div class="page-nav">
+    <p>Навигация по странице:</p>
+    <a href="#me">Раздел 1: О себе</a>
+    <a href="#program">Раздел 2: О программе</a>
+    <a href="#classmates">Раздел 3: Мои однокурсники</a>
+    <a href="#top">К началу страницы</a>
+</div>
+
+<!-- Раздел 1: О себе -->
+<a name="me"></a>
+<div class="content-block section">
+    <h2>Раздел 1: Обо мне</h2>
+
+    <div class="person-card">
+        <img src="/media/{{ student.photo }}" alt="{{ student.name }}">
+        <div class="person-info">
+            <h3>{{ student.name }}</h3>
+            <p><strong>Студентка НИУ ВШЭ</strong></p>
+            <p><strong>Программа:</strong> {{ program.name }}</p>
+            <p>
+                <strong>Электронная почта:</strong>
+                <a href="mailto:{{ student.email }}">{{ student.email }}</a>
+            </p>
+            <p><strong>Телефон:</strong> {{ student.phone }}</p>
+        </div>
+    </div>
+
+    <p>
+        Я изучаю медиакоммуникации в Институте медиа НИУ ВШЭ. 
+        Моя вторая обязательная специальность — программирование. 
+        Этот сайт создан в рамках учебного задания по данному курсу.
+    </p>
+
+    <a href="#top" class="back-to-top">↑ К началу страницы</a>
+</div>
+
+<!-- Раздел 2: О программе -->
+<a name="program"></a>
+<div class="content-block section">
+    <h2>Раздел 2: Образовательная программа «{{ program.name }}»</h2>
+
+    <p>{{ program.description }}</p>
+
+    <h3>Руководство программы</h3>
+
+    <div class="person-card">
+        <img src="/media/{{ manager.photo }}" alt="{{ manager.name }}">
+        <div class="person-info">
+            <h3>{{ manager.name }}</h3>
+            <p><strong>{{ manager.role }}</strong></p>
+            <p>
+                <strong>Электронная почта:</strong>
+                <a href="mailto:{{ manager.email }}">{{ manager.email }}</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="person-card">
+        <img src="/media/{{ administrator.photo }}" alt="{{ administrator.name }}">
+        <div class="person-info">
+            <h3>{{ administrator.name }}</h3>
+            <p><strong>{{ administrator.role }}</strong></p>
+            <p>
+                <strong>Электронная почта:</strong>
+                <a href="mailto:{{ administrator.email }}">{{ administrator.email }}</a>
+            </p>
+        </div>
+    </div>
+
+    <h3>Что даёт программа</h3>
+    <ul>
+        <li>Глубокие знания в области медиакоммуникаций</li>
+        <li>Практические навыки работы с медиаинструментами</li>
+        <li>Второй трек — программирование:
+            <ul>
+                <li>Основы Python</li>
+                <li>Веб-разработка (HTML, CSS, Django)</li>
+                <li>Алгоритмическое мышление</li>
+            </ul>
+        </li>
+        <li>Стажировки в ведущих компаниях</li>
+        <li>Нетворкинг с лидерами отрасли</li>
+    </ul>
+
+    <a href="#top" class="back-to-top">↑ К началу страницы</a>
+</div>
+
+<!-- Раздел 3: Однокурсники -->
+<a name="classmates"></a>
+<div class="content-block section">
+    <h2>Раздел 3: Мои однокурсники</h2>
+
+    <p>Несколько студентов нашей программы «{{ program.name }}»:</p>
+
+    {% for person in classmates %}
+    <div class="person-card">
+        <img src="/media/{{ person.photo }}" alt="{{ person.name }}">
+        <div class="person-info">
+            <h3>{{ person.name }}</h3>
+            <p><strong>Студентка НИУ ВШЭ</strong>, программа «{{ program.name }}»</p>
+            <p>
+                <strong>Электронная почта:</strong>
+                <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+            </p>
+            <p><strong>Телефон:</strong> {{ person.phone }}</p>
+        </div>
+    </div>
+    {% endfor %}
+
+    <a href="#top" class="back-to-top">↑ К началу страницы</a>
+</div>
+
+{% endblock %}

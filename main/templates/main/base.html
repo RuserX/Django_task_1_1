@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сайт Шиповой Ксении{% endblock %} — НИУ ВШЭ</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+
+<a name="top"></a>
+
+<!-- Шапка сайта -->
+<header>
+    <!-- Графическая гиперссылка на главную страницу (открывается в текущем окне) -->
+    <a href="{% url 'index' %}" class="logo-link" title="На главную">
+        <img src="/media/Шипова Ксения Анатольевна.jpg" alt="На главную">
+    </a>
+    <h1>Портфолио — Шипова Ксения Анатольевна</h1>
+</header>
+
+<!-- Навигационная панель -->
+<nav>
+    <ul>
+        <!-- Текстовая ссылка на главную страницу (открывается в текущем окне) -->
+        <li><a href="{% url 'index' %}">Главная</a></li>
+
+        <!-- Ссылки на информационные страницы (текущее окно) -->
+        <li><a href="{% url 'page1' %}">Медиакоммуникации</a></li>
+        <li><a href="{% url 'page2' %}">Цифровые медиа</a></li>
+        <li><a href="{% url 'page3' %}">Профессии в медиа</a></li>
+
+        <!-- Задания -->
+        <li><a href="{% url 'task8' %}">Задание 8</a></li>
+
+        <!-- Ссылка на страницу программы — с якорем на раздел "Однокурсники" -->
+        <li><a href="{% url 'task9' %}#classmates">Моя программа</a></li>
+
+        <!-- Внешние ссылки — открываются в новом окне браузера -->
+        <li><a href="https://www.hse.ru" target="_blank" rel="noopener noreferrer">НИУ ВШЭ ↗</a></li>
+        <li><a href="https://www.hse.ru/ba/media/" target="_blank" rel="noopener noreferrer">Институт медиа ↗</a></li>
+    </ul>
+</nav>
+
+<!-- Основной контент страницы -->
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Подвал -->
+<footer>
+    <p>Шипова Ксения Анатольевна | НИУ ВШЭ | Медиакоммуникации | 2024</p>
+    <p>Учебный проект по курсу «Основы программирования»</p>
+</footer>
+
+</body>
+</html>

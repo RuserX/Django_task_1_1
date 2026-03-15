@@ -1,0 +1,279 @@
+/* Стили для сайта Шиповой Ксении - курс программирования НИУ ВШЭ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Шапка */
+header {
+    background-color: #003087;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 20px;
+}
+
+header .logo-link img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
+}
+
+/* Навигация */
+nav {
+    background-color: #0050b3;
+    padding: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+nav ul li a:hover {
+    background-color: #003087;
+    text-decoration: underline;
+}
+
+nav ul li.active a {
+    background-color: #001a5c;
+}
+
+/* Основной контент */
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Контентный блок */
+.content-block {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.content-block h2 {
+    color: #003087;
+    border-bottom: 2px solid #003087;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.content-block h3 {
+    color: #0050b3;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.content-block p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Списки */
+.content-block ul,
+.content-block ol {
+    margin-left: 25px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.content-block ul ul,
+.content-block ol ol,
+.content-block ul ol {
+    margin-top: 5px;
+}
+
+/* Изображения */
+.img-block {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.img-block img {
+    max-width: 200px;
+    max-height: 200px;
+    border: 1px solid #ccc;
+    object-fit: cover;
+}
+
+.img-block figcaption {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* Внутренняя навигация на страницах */
+.page-nav {
+    background-color: #e8f0fe;
+    border-left: 4px solid #003087;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+.page-nav p {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #003087;
+}
+
+.page-nav a {
+    color: #0050b3;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.page-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Секции страниц */
+.section {
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+/* Форма для задания 8 */
+.task-form {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.task-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.task-form input[type="text"],
+.task-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.task-form textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.task-form button {
+    background-color: #003087;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.task-form button:hover {
+    background-color: #0050b3;
+}
+
+/* Результат задания 8 */
+.result-box {
+    background-color: #e8f5e9;
+    border: 2px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.error-box {
+    background-color: #fce4ec;
+    border: 2px solid #e91e63;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+/* Карточки для задания 9 */
+.person-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fafafa;
+}
+
+.person-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    flex-shrink: 0;
+}
+
+.person-info h3 {
+    color: #003087;
+    margin-bottom: 8px;
+}
+
+.person-info p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.person-info a {
+    color: #0050b3;
+}
+
+/* Подвал */
+footer {
+    background-color: #003087;
+    color: #ccc;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Ссылка "Наверх" */
+.back-to-top {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0050b3;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back-to-top:hover {
+    text-decoration: underline;
+}
